@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERGON // Alma Creativa en Ti — Inicio 3D &amp; Catálogo</title>
+  <meta name="description" content="ERGON: Bolsos Topac ecológicos, camisetas, gorras y cuadernos ilustrados por José David Puentes. Experiencia 3D interactiva y Mockup Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* 1. Ocultar cualquier barra o marca de agua inyectada por IA/Hosting */
+    [id*="antigravity"], [class*="antigravity"], [id*="watermark"],
+    [class*="badge-ai"], a[href*="antigravity"], iframe[src*="antigravity"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* 2. Acerca de con solamente la foto del creador */
+    .about-ergon-section {
+      padding: 6rem 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 340px) 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      margin-top: 2rem;
+    }
+    @media (max-width: 780px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .about-photo-only {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+    .about-photo-only img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-cards-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .about-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 1.8rem;
+      border-radius: 12px;
+    }
+    .about-card h3 {
+      font-family: 'Syne', sans-serif;
+      margin-bottom: 0.9rem;
+      font-size: 1.25rem;
+    }
+    .about-card p {
+      opacity: 0.85;
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+
+    /* 3. Modal de Comentarios por Producto al hacer clic */
+    .product-comment-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      z-index: 9999;
+    }
+    .product-comment-modal.is-open {
+      display: flex;
+    }
+    .product-comment-dialog {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #121214;
+      color: #f5f5f5;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 1.6rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .product-comment-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .product-comment-close {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+    }
+    .product-comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .product-comment-item {
+      background: rgba(255,255,255,0.04);
+      border-left: 3px solid #ffffff;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+    }
+    .product-comment-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      opacity: 0.75;
+      margin-bottom: 0.35rem;
+    }
+    .product-comment-form input,
+    .product-comment-form textarea {
+      width: 100%;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* 4. Botones de Redes y Contacto en el Footer */
+    .footer-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    .btn-social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-social-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.1);
+    }
+    .btn-wa-pill {
+      background: #25D366;
+      color: #0b140d !important;
+      border-color: #25D366;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- 1. PANTALLA DE CARGA -->
+  <div id="ergon-loader" class="ergon-loader" role="status" aria-label="Cargando ERGON">
+    <div id="loader-media-slot" class="loader-media-slot"></div>
+    <div id="loader-builtin" class="loader-builtin">
+      <svg class="loader-ring-svg" viewBox="0 0 180 180" aria-hidden="true">
+        <circle cx="90" cy="90" r="76" class="loader-ring-track" />
+        <circle cx="90" cy="90" r="76" class="loader-ring-arc" />
+        <path d="M58 112 L90 52 L122 112 Z" class="loader-prism" />
+      </svg>
+      <div class="loader-brand">ERGON</div>
+      <div class="loader-sub">ALMA CREATIVA EN TI // ATELIER</div>
+    </div>
+    <div class="loader-footer">
+      <span class="mono-tag">CARGANDO ARCHIVO VISUAL</span>
+      <span id="loader-percent" class="loader-percent">00%</span>
+    </div>
+  </div>
+
+  <!-- 2. PUERTA DE INICIO DE SESIÓN -->
+  <section id="auth-gate" class="auth-gate" aria-modal="true" role="dialog" aria-label="Inicio de sesión ERGON">
+    <div class="auth-panel">
+      <div class="auth-panel-art">
+        <span class="mono-tag">ACCESS PORTAL // 2026</span>
+        <h2>ERGON<br /><em>Atelier</em></h2>
+        <p>Inicia sesión para guardar tus diseños del Mockup Studio y explorar el archivo de productos.</p>
+        <div class="auth-art-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="auth-panel-form">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" data-auth-tab="login">INICIAR SESIÓN</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">CREAR CUENTA</button>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <div id="auth-name-row" class="form-field" style="display: none;">
+            <label for="auth-name">Tu Nombre o Alias</label>
+            <input type="text" id="auth-name" placeholder="Ej: David Studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-email">Correo Electrónico</label>
+            <input type="email" id="auth-email" required placeholder="tu@ergon.studio" />
+          </div>
+          <div class="form-field">
+            <label for="auth-password">Contraseña</label>
+            <input type="password" id="auth-password" required placeholder="••••••••" />
+          </div>
+          <p id="auth-error" class="auth-error"></p>
+          <button type="submit" id="auth-submit-btn" class="btn-primary btn-full">ENTRAR AL ARCHIVO</button>
+        </form>
+
+        <div class="auth-divider"><span>o</span></div>
+        <button type="button" id="auth-guest-btn" class="btn-ghost btn-full">EXPLORAR COMO INVITADO →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. NAVEGACIÓN MULTI-PÁGINA -->
+  <header class="site-header">
+    <a href="index.html" class="brand-logo">ERGON<span class="brand-reg">®</span></a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html" class="is-active">Inicio 3D</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="studio.html">Mockup Studio</a>
+      <a href="#acerca-de">Acerca de</a>
+      <a href="subir.html">Subir Mis Mockups</a>
+    </nav>
+
+    <div class="header-actions">
+      <span id="hud-coords" class="hud-coords">Y:000% // X:0px</span>
+      <button type="button" id="user-badge-btn" class="btn-header-ghost">INICIAR SESIÓN</button>
+      <button type="button" id="open-cart-btn" class="btn-cart-pill">BOLSA [<span id="cart-count">0</span>]</button>
+    </div>
+  </header>
+
+  <nav class="mobile-quick-nav">
+    <a href="index.html">Inicio 3D</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="studio.html">Mockup Studio</a>
+    <a href="#acerca-de">Acerca de</a>
+  </nav>
+
+  <main>
+    <!-- 4. HERO + MODELO 3D INTERACTIVO AL SCROLL -->
+    <section id="hero-3d" class="hero-3d">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot-live"></span>
+            <span id="model-status-badge">ESCULTURA 3D // BRAZO &amp; BOLSO TOTE</span>
+          </div>
+
+          <h1 class="hero-title">
+            Alma Creativa<br />
+            en ti
+          </h1>
+
+          <p class="hero-lead">
+            Desliza hacia abajo o hacia los lados para animar el modelo 3D del brazo sujetando el bolso tote, recorrer la galería en movimiento cruzado y visitar el catálogo o el estudio de diseño.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="catalogo.html" class="btn-primary">VER CATÁLOGO DE PRODUCTOS →</a>
+            <a href="studio.html" class="btn-outline">CREAR EN MOCKUP STUDIO</a>
+            <a href="subir.html" class="btn-ghost-accent">+ SUBIR MIS MOCKUPS</a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-frame">
+            <span class="corner-mark tl">+</span>
+            <span class="corner-mark tr">+</span>
+            <span class="corner-mark bl">+</span>
+            <span class="corner-mark br">+</span>
+            <label class="stage-upload-pill" title="Prueba tu archivo .glb aquí">
+              + PROBAR MI .GLB
+              <input type="file" id="hero-glb-input" accept=".glb,.gltf" hidden />
+            </label>
+            <canvas id="ergon-3d-canvas" aria-label="Modelo 3D interactivo de brazo sujetando bolso tote ERGON"></canvas>
+            <div class="stage-caption">
+              <span>FIG. 01 — BRAZO &amp; TOTE 3D</span>
+              <span>ROTACIÓN REACTIVA AL SCROLL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GALERÍA BIDIRECCIONAL -->
+    <section id="horizontal-runway" class="horizontal-runway">
+      <div class="horizontal-sticky">
+        <div class="runway-header">
+          <div>
+            <span class="mono-tag">EXHIBICIÓN BIDIRECCIONAL // Y ↔ X</span>
+            <h2 class="section-heading">Movimiento <em>Cruzado</em></h2>
+          </div>
+
+          <div class="runway-controls">
+            <span class="runway-hint">Arrastra, usa trackpad ↔ o haz scroll ↓</span>
+            <button type="button" id="pan-left" class="pan-btn" aria-label="Mover galería a la izquierda">←</button>
+            <button type="button" id="pan-right" class="pan-btn" aria-label="Mover galería a la derecha">→</button>
+          </div>
+        </div>
+
+        <div class="track-wrapper">
+          <div id="track-forward" class="horizontal-track"></div>
+        </div>
+
+        <div class="track-wrapper track-wrapper-reverse">
+          <div id="track-reverse" class="horizontal-track reverse-track">
+            <div class="marquee-word">ERGON® ARCHIVE</div>
+            <div class="marquee-word outline">ALMA CREATIVA EN TI</div>
+            <div class="marquee-word">BOLSOS TOPAC &amp; APPAREL</div>
+            <div class="marquee-word outline">MOCKUP STUDIO</div>
+            <div class="marquee-word">DISEÑO ECOLÓGICO</div>
+            <div class="marquee-word outline">EDICIÓN 2026</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VIDEO DESTACADO / FILM DE MARCA -->
+    <section id="featured-video-section" class="featured-video-section" data-reveal>
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="mono-tag">AUDIOVISUAL // REEL DE MARCA</span>
+            <h2 id="featured-video-title" class="section-heading">ERGON <em>Film</em></h2>
+            <p id="featured-video-subtitle" class="section-sub">Proceso creativo, concepto y movimiento de la colección.</p>
+          </div>
+        </div>
+        <div id="featured-video-stage" class="featured-video-stage"></div>
+      </div>
+    </section>
+
+    <!-- 7. ACERCA DEL CREADOR (SOLAMENTE LA FOTO EN EL RETRATO) -->
+    <section id="acerca-de" class="about-ergon-section" data-reveal>
+      <div class="container">
+        <span class="mono-tag">MANIFIESTO // SOBRE EL CREADOR</span>
+        <h2 class="section-heading">¿Quién está detrás de <em>ERGON</em>?</h2>
+
+        <div class="about-grid">
+          <div class="about-photo-only">
+            <img src="assets/jose-david-puentes.jpg" alt="José David Puentes, creador de ERGON" />
+          </div>
+
+          <div class="about-cards-stack">
+            <div class="about-card">
+              <span class="mono-tag">01 // EL CREADOR</span>
+              <h3>José David Puentes — Publicidad &amp; Diseño</h3>
+              <p>
+                ¡Hola! Soy diseñador, ilustrador y estudiante de Publicidad y Mercadeo en Bogotá. Fundé <strong>ERGON ("Alma creativa en ti")</strong> para llevar ilustración original a objetos cotidianos con identidad propia.
+              </p>
+            </div>
+
+            <div class="about-card">
+              <span class="mono-tag">02 // POR QUÉ ESTOS PRODUCTOS</span>
+              <h3>Bolsos Topac, camisetas, gorras y cuadernos</h3>
+              <p>
+                Elegimos piezas reutilizables, resistentes y funcionales —como nuestros bolsos Topac ecológicos y artículos ilustrados— para combinar arte, utilidad diaria y conciencia ambiental.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ACCESOS DIRECTOS A LAS DEMÁS PÁGINAS -->
+    <section class="page-cards-section" data-reveal>
+      <div class="container">
+        <span class="mono-tag">ARQUITECTURA DEL SITIO // EXPLORAR PÁGINAS</span>
+        <h2 class="section-heading">Continúa en <em>ERGON</em></h2>
+
+        <div class="page-cards-grid">
+          <a href="catalogo.html" class="page-portal-card">
+            <span class="mono-tag">01 // TIENDA</span>
+            <h3>Catálogo de Productos</h3>
+            <p>Explora bolsos Topac, camisetas, gorras y cuadernos por categoría, elige tallas y agrega a tu bolsa.</p>
+            <span class="page-portal-link">IR AL CATÁLOGO →</span>
+          </a>
+
+          <a href="studio.html" class="page-portal-card">
+            <span class="mono-tag">02 // PARA CLIENTES</span>
+            <h3>Mockup Studio</h3>
+            <p>Sube tus propios diseños, ajústalos sobre nuestros mockups de bolsos, camisetas o gorras y haz tu pedido.</p>
+            <span class="page-portal-link">ABRIR MOCKUP STUDIO →</span>
+          </a>
+
+          <a href="subir.html" class="page-portal-card">
+            <span class="mono-tag">03 // TU PANEL DE MARCA</span>
+            <h3>Subir Mis Mockups</h3>
+            <p>Carga tus propios mockups, videos, precios, logo y animación de carga para actualizar tu catálogo.</p>
+            <span class="page-portal-link">SUBIR MIS ARCHIVOS →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER CON INSTAGRAM Y WHATSAPP -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">ERGON® — Alma Creativa en Ti</div>
+        <p>Diseño objetual, arte ecológico y estudio de mockups en Bogotá, Colombia.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/davinchi_163" target="_blank" rel="noopener" class="btn-social-pill">
+            IG: @davinchi_163 ↗
+          </a>
+          <a href="https://wa.me/573146253907?text=Hola%20ERGON,%20vengo%20de%20la%20p%C3%A1gina%20web%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn-social-pill btn-wa-pill">
+            WhatsApp: +57 314 625 3907 →
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Inicio 3D</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="studio.html">Mockup Studio</a>
+        <a href="#acerca-de">Acerca de</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE COMENTARIOS POR PRODUCTO (SE ABRE AL DAR CLIC EN UN PRODUCTO) -->
+  <div id="product-comment-modal" class="product-comment-modal" role="dialog" aria-modal="true" aria-labelledby="pcm-product-title">
+    <div class="product-comment-dialog">
+      <div class="product-comment-head">
+        <div>
+          <span class="mono-tag">COMENTARIOS DEL PRODUCTO</span>
+          <h3 id="pcm-product-title">Producto ERGON</h3>
+        </div>
+        <button type="button" id="pcm-close-btn" class="product-comment-close" aria-label="Cerrar comentarios">✕</button>
+      </div>
+
+      <div id="pcm-comments-list" class="product-comment-list"></div>
+
+      <form id="pcm-comment-form" class="product-comment-form">
+        <input type="text" id="pcm-author-input" placeholder="Tu nombre" required />
+        <textarea id="pcm-text-input" rows="3" placeholder="Escribe un comentario sobre este producto..." required></textarea>
+        <button type="submit" class="btn-primary btn-full">PUBLICAR COMENTARIO →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CARRITO -->
+  <aside id="cart-drawer" class="side-drawer" aria-label="Bolsa de compras">
+    <div class="drawer-header">
+      <h3>TU BOLSA ERGON</h3>
+      <button type="button" id="close-cart-btn" class="drawer-close">✕</button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>SUBTOTAL</span>
+        <strong id="cart-subtotal">$0 COP</strong>
+      </div>
+      <button type="button" id="cart-checkout-btn" class="btn-primary btn-full">FINALIZAR COMPRA →</button>
+    </div>
+  </aside>
+
+  <div id="ergon-toast" class="ergon-toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/scroll-engine.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/catalog-cart.js"></script>
+  <script>
+    document.getElementById("hero-glb-input")?.addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (f && window.ERGON_3D) window.ERGON_3D.loadFromFile(f);
+    });
+
+    // Formato de pesos colombianos (COP) en subtotal y precios mostrados
+    (function initCOPFormatting() {
+      const copFormatter = new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+      });
+
+      window.formatCOP = function(valor) {
+        const num = Number(String(valor).replace(/[^0-9.-]+/g, "")) || 0;
+        return copFormatter.format(num) + " COP";
+      };
+
+      const subtotalEl = document.getElementById("cart-subtotal");
+      if (subtotalEl) {
+        const syncSubtotal = () => {
+          const raw = subtotalEl.textContent.replace(/[^0-9]/g, "");
+          const formatted = window.formatCOP(raw || 0);
+          if (subtotalEl.textContent !== formatted) {
+            subtotalEl.textContent = formatted;
+          }
+        };
+        syncSubtotal();
+        new MutationObserver(syncSubtotal).observe(subtotalEl, {
+          childList: true,
+          characterData: true,
+          subtree: true
+        });
+      }
+    })();
+
+    // Comentarios específicos al dar clic en cualquier producto del index
+    (function initPerProductComments() {
+      const modal = document.getElementById("product-comment-modal");
+      const closeBtn = document.getElementById("pcm-close-btn");
+      const titleEl = document.getElementById("pcm-product-title");
+      const listEl = document.getElementById("pcm-comments-list");
+      const formEl = document.getElementById("pcm-comment-form");
+      const authorInput = document.getElementById("pcm-author-input");
+      const textInput = document.getElementById("pcm-text-input");
+      if (!modal || !titleEl || !listEl || !formEl) return;
+
+      let currentProductKey = null;
+
+      function getStorageKey(productName) {
+        return "ergon_prod_comments_" + productName.toLowerCase().trim().replace(/\s+/g, "_");
+      }
+
+      function renderComments(productName) {
+        const key = getStorageKey(productName);
+        const items = JSON.parse(localStorage.getItem(key)) || [];
+        if (!items.length) {
+          listEl.innerHTML = `<p style="opacity:0.7; font-size:0.9rem;">Aún no hay comentarios para <strong>${productName}</strong>. ¡Sé el primero en escribir uno!</p>`;
+          return;
+        }
+        listEl.innerHTML = items.map(c => `
+          <div class="product-comment-item">
+            <div class="product-comment-meta">
+              <strong>${c.author}</strong>
+              <span>${c.date}</span>
+            </div>
+            <p style="margin:0;">${c.text}</p>
+          </div>
+        `).join("");
+      }
+
+      window.openProductComments = function(productName) {
+        currentProductKey = productName || "Producto ERGON";
+        titleEl.textContent = currentProductKey;
+        renderComments(currentProductKey);
+        modal.classList.add("is-open");
+        setTimeout(() => authorInput?.focus(), 120);
+      };
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+      }
+
+      closeBtn?.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!currentProductKey) return;
+        const author = authorInput.value.trim();
+        const text = textInput.value.trim();
+        if (!author || !text) return;
+
+        const key = getStorageKey(currentProductKey);
+        const items = JSON.parse(localStorage.getItem(key)) || [];
+        items.unshift({ author, text, date: "Ahora" });
+        localStorage.setItem(key, JSON.stringify(items));
+        renderComments(currentProductKey);
+        formEl.reset();
+      });
+
+      // Detecta clics sobre tarjetas/elementos de producto en la galería o secciones
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("#product-comment-dialog") || e.target.closest(".product-comment-dialog")) return;
+        const card = e.target.closest("#track-forward > *, [data-product-name], [data-product]");
+        if (!card) return;
+        if (e.target.closest("button, a, input, select, textarea")) return;
+
+        const productName =
+          card.dataset.productName ||
+          card.dataset.product ||
+          card.querySelector("h3, h4, .product-title, .card-title")?.textContent?.trim() ||
+          card.getAttribute("aria-label")?.trim() ||
+          "Producto ERGON";
+
+        window.openProductComments(productName);
+      });
+    })();
+  </script>
+</body>
+</html>
